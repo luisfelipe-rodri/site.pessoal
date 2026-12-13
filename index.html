@@ -299,6 +299,40 @@
     "@type": "CreativeWork",
     "name": "Anais do 30th International Consortium on Applied Bioeconomy Research (ICABR)"
    }
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "headline": "Detecting Scientific and Technological Trajectories in Cumulative Citation Networks: The birddog Method and Evidence from Biogas Research",
+   "name": "Detecting Scientific and Technological Trajectories in Cumulative Citation Networks: The birddog Method and Evidence from Biogas Research",
+   "url": "https://doi.org/10.21203/rs.3.rs-11364586/v1",
+   "sameAs": "https://www.researchsquare.com/article/rs-11364586/v1",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.21203/rs.3.rs-11364586/v1"
+   },
+   "datePublished": "2026-11-13",
+   "author": [
+    {
+     "@type": "Person",
+     "name": "Roney Fraga Souza"
+    },
+    {
+     "@id": "https://luisfelipe-rodri.github.io/site.pessoal/#luis"
+    },
+    {
+     "@type": "Person",
+     "name": "Júlio Cesar de Carvalho Miranda"
+    },
+    {
+     "@type": "Person",
+     "name": "José Maria Ferreira Jardim da Silveira"
+    }
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "Research Square"
+   }
   }
  ]
 }
@@ -611,6 +645,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
         <div>
           <div class="filters" role="group" aria-label="Filtrar publicações">
             <button type="button" id="f-all" data-f="all" aria-pressed="true">Todos<span class="n"></span></button>
+            <button type="button" id="f-preprint" data-f="preprint" aria-pressed="false">Preprints<span class="n"></span></button>
             <button type="button" id="f-anais" data-f="anais" aria-pressed="false">Anais de congresso<span class="n"></span></button>
             <button type="button" id="f-medium" data-f="medium" aria-pressed="false">Blog<span class="n"></span></button>
           </div>
@@ -713,6 +748,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
 (function(){
   // Publicações
   var pubs=[
+    {y:2026,k:"preprint",v:"Research Square · em avaliação no Journal of Evolutionary Economics · não revisado por pares · com R. F. Souza, J. C. C. Miranda e J. M. F. J. da Silveira",t:"Detecting Scientific and Technological Trajectories in Cumulative Citation Networks: The birddog Method and Evidence from Biogas Research",u:"https://doi.org/10.21203/rs.3.rs-11364586/v1"},
     {y:2026,k:"anais",v:"4th OECD Blue Sky Forum on Science, Technology and Innovation Data and Indicators · com R. F. Souza, J. C. C. Miranda e J. M. F. J. da Silveira",t:"Detecting Technological Trajectories: Emergence, Convergence, Divergence, and Dormancy in Innovation Dynamics",u:"https://cdn.fourwaves.com/static/media/filecontent/92bd5a07-0164-4f2c-8a68-a636dd9f0997/d8e5ecfc-55bc-4dfa-9e60-fed856c26e2e.pdf"},
     {y:2026,k:"anais",v:"SOBER/IRSA 2026 · 64º Congresso da SOBER e XVI Congresso Mundial de Sociologia Rural · com R. F. Souza, J. C. C. Miranda e S. C. F. Leite",t:"Technological trajectories in biogas: from agricultural roots to industrial integration",u:"https://www.even3.com.br/anais/sober-irsa2026/1520234-technological-trajectories-in-biogas--from-agricultural-roots-to-industrial-integration/"},
     {y:2026,k:"anais",v:"SOBER/IRSA 2026 · 64º Congresso da SOBER e XVI Congresso Mundial de Sociologia Rural · com D. T. G. N. Maciel, W. C. A. Junior e M. M. Muniz",t:"Política de Garantia de Preços Mínimos (PGPM) e formação de mercado de milho em Mato Grosso: uma análise via jogos evolutivos e simulação baseada em agentes",u:"https://www.even3.com.br/anais/sober-irsa2026/1518286-politica-de-garantia-de-precos-minimos-(pgpm)-e-formacao-de-mercado-de-milho-em-mato-grosso--uma-analise-via-jog/"},
@@ -732,7 +768,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
   var PER=3,cur=0,npages=1,shown=[];
   var prev=document.getElementById("p-prev"),next=document.getElementById("p-next"),dots=document.getElementById("p-dots"),count=document.getElementById("p-count");
   function row(p){
-      var lab=p.k==="anais"?"Anais":"Blog";
+      var lab=p.k==="anais"?"Anais":(p.k==="preprint"?"Preprint":"Blog");
       var inner='<span class="y">'+(p.y||"—")+'</span><span><span class="t">'+esc(p.t)+'</span><span class="v"><span>'+lab+'</span>'+esc(p.v)+'</span></span>';
       return p.u?'<li><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+inner+'<span class="arr" aria-hidden="true">↗</span></a></li>':'<li><div class="nolink">'+inner+'</div></li>';
   }
