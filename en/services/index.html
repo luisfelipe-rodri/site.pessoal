@@ -262,6 +262,9 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
   .offer>div:not(.top):not(.for):not(.price){grid-column:3;grid-row:1/3}
 }
 .offer{display:flex;flex-direction:column;gap:22px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);background:var(--paper)}
+.offer{transition:border-color .25s,box-shadow .25s,transform .25s}
+.offer:hover,.offer:focus-within{border-color:var(--red);box-shadow:0 22px 44px -30px rgba(17,17,17,.45);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.offer:hover,.offer:focus-within{transform:none}}
 .offer .top{display:grid;gap:10px}
 .offer .top p{margin:0;color:var(--ink-2)}
 .offer h4{margin:0 0 8px;font-size:14px;font-weight:600}
@@ -384,13 +387,13 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">How it works</span>
-      <h2 id="t-como">From the first email to delivery</h2>
+      <h2 id="t-como">From first contact to delivery</h2>
     </div>
     <ol class="steps">
-      <li><span class="n">Step one</span><b>First conversation</b><p>You tell me what you need, what data you have and your deadline.</p></li>
+      <li><span class="n">Step one</span><b>First conversation</b><p>You tell me what you need: the research question, the data you have or the website you have in mind, and your deadline.</p></li>
       <li><span class="n">Step two</span><b>Proposal</b><p>I send the scope, schedule and fee in writing, before any commitment.</p></li>
-      <li><span class="n">Step three</span><b>Work</b><p>I deliver in stages, so you can follow along and adjust course.</p></li>
-      <li><span class="n">Step four</span><b>Delivery</b><p>Results, documented R code and a report. With mentoring, the autonomy to carry on alone.</p></li>
+      <li><span class="n">Step three</span><b>Work</b><p>I work in stages and share partial versions of the analysis or the site, so you can follow along and adjust course.</p></li>
+      <li><span class="n">Step four</span><b>Delivery</b><p>For consulting, results, documented R code and a report. For mentoring, the autonomy to carry on alone. For websites and dashboards, the page published and ready for you to update.</p></li>
     </ol>
   </div>
 </section>

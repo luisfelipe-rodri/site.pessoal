@@ -258,6 +258,9 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
   .offer>div:not(.top):not(.for):not(.price){grid-column:3;grid-row:1/3}
 }
 .offer{display:flex;flex-direction:column;gap:22px;padding:clamp(24px,3vw,36px);border:1px solid var(--line);background:var(--paper)}
+.offer{transition:border-color .25s,box-shadow .25s,transform .25s}
+.offer:hover,.offer:focus-within{border-color:var(--red);box-shadow:0 22px 44px -30px rgba(17,17,17,.45);transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.offer:hover,.offer:focus-within{transform:none}}
 .offer .top{display:grid;gap:10px}
 .offer .top p{margin:0;color:var(--ink-2)}
 .offer h4{margin:0 0 8px;font-size:14px;font-weight:600}
@@ -380,13 +383,13 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Como funciona</span>
-      <h2 id="t-como">Do primeiro e-mail à entrega</h2>
+      <h2 id="t-como">Do primeiro contato à entrega</h2>
     </div>
     <ol class="steps">
-      <li><span class="n">Primeiro passo</span><b>Conversa inicial</b><p>Você conta o que precisa, que dados tem e qual é o prazo.</p></li>
-      <li><span class="n">Segundo passo</span><b>Proposta</b><p>Envio escopo, cronograma e valor por escrito, antes de qualquer compromisso.</p></li>
-      <li><span class="n">Terceiro passo</span><b>Execução</b><p>Trabalho com entregas parciais, para você acompanhar e ajustar o rumo.</p></li>
-      <li><span class="n">Quarto passo</span><b>Entrega</b><p>Resultados, código em R documentado e relatório. Na mentoria, autonomia para seguir sozinho.</p></li>
+      <li><span class="n">Primeiro passo</span><b>Conversa inicial</b><p>Você conta o que precisa: a pergunta de pesquisa, os dados que tem ou o site que imagina, e qual é o prazo.</p></li>
+      <li><span class="n">Segundo passo</span><b>Proposta</b><p>Envio por escrito o escopo, o cronograma e o valor, antes de qualquer compromisso.</p></li>
+      <li><span class="n">Terceiro passo</span><b>Execução</b><p>Trabalho em etapas e mostro versões parciais da análise ou do site, para você acompanhar e ajustar o rumo.</p></li>
+      <li><span class="n">Quarto passo</span><b>Entrega</b><p>Na consultoria, resultados, código em R documentado e relatório. Na mentoria, autonomia para seguir sozinho. Nos sites e painéis, a página publicada e pronta para você atualizar.</p></li>
     </ol>
   </div>
 </section>
