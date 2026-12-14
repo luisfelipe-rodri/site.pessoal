@@ -189,8 +189,9 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
 </nav>
 
 <style>
-.hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--paper))}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(56px,8vw,96px)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(56px,8vw,96px)}
 .hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;letter-spacing:-.02em}
 .hero .lede{font-size:clamp(17px,1.8vw,19px);color:var(--ink-2);margin:22px 0 0;max-width:46ch;font-weight:300}
 .hero .lede b{color:var(--ink);font-weight:500}
@@ -203,11 +204,15 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
 .reach .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .reach p{margin:0 0 6px;font-family:var(--display);font-size:22px;line-height:1.3}
 .reach small{font-size:13px;color:var(--ink-3);overflow-wrap:anywhere;text-align:center}
-.btn.wa{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn.wa:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wa{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;gap:10px}
+.btn.wa:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.wa .wa-ic{flex:none}
+.btn.wa .wa-ic circle{fill:var(--red)}
+.btn.wa:hover .wa-ic circle{fill:var(--ink)}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <h1>Clean data, sound models and research that holds up</h1>
@@ -220,10 +225,10 @@ section{padding-block:clamp(64px,8vw,96px);border-bottom:1px solid var(--line)}
     </div>
     <aside class="reach" aria-label="Get in touch">
       <span class="lbl">Get in touch</span>
-      <p>Tell me what you need and get a proposal with scope, timeline and fee.</p>
-      <a class="btn wa" href="https://wa.me/5511939369946" target="_blank" rel="noopener">WhatsApp · +55 11 93936-9946</a>
+      <p>Tell me what you need.</p>
+      <a class="btn wa" href="https://wa.me/5511939369946" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.2-2.2c.9.3 1.8.4 2.8.4 5.1 0 9-3.6 9-8.1S17.1 3 12 3z"/><circle cx="8.2" cy="11" r="1.2" fill="#1EBE5D"/><circle cx="12" cy="11" r="1.2" fill="#1EBE5D"/><circle cx="15.8" cy="11" r="1.2" fill="#1EBE5D"/></svg>Start a WhatsApp chat</a>
       <a class="btn" href="#contato">Send a message</a>
-      <small>luisfsrodrigues.lfsr@gmail.com</small>
+      <small>WhatsApp +55 11 93936-9946 · luisfsrodrigues.lfsr@gmail.com</small>
     </aside>
   </div>
 </header>
@@ -591,6 +596,51 @@ footer a:hover{color:var(--red)}
     navLinks.forEach(a => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) navIO.observe(s); });
   }
 }
+</script>
+<script>
+(function(){
+  // Rede de citações no hero
+  var cv=document.getElementById("net"),ctx=cv.getContext("2d"),nodes=[],W=0,H=0,dpr=1;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function color(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#b3121f"}
+  function size(){
+    var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(70,W/18));nodes=[];
+    for(var i=0;i<n;i++){
+      // concentra os nós à direita para não competir com o título
+      var x=W*(0.45+Math.pow(Math.random(),0.7)*0.55);
+      nodes.push({x:x,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()<.12?3.2:1.6,hub:Math.random()<.12});
+    }
+  }
+  function draw(){
+    var red=color("--red"),ink=color("--ink-3");
+    ctx.clearRect(0,0,W,H);
+    var maxD=W<600?90:130;
+    for(var i=0;i<nodes.length;i++){
+      var a=nodes[i];
+      for(var j=i+1;j<nodes.length;j++){
+        var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<maxD){
+          ctx.globalAlpha=(1-d/maxD)*((a.hub||b.hub)?.55:.22);
+          ctx.strokeStyle=(a.hub||b.hub)?red:ink;ctx.lineWidth=.8;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha=1;
+    nodes.forEach(function(n){ctx.fillStyle=n.hub?red:ink;ctx.globalAlpha=n.hub?.9:.5;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fill()});
+    ctx.globalAlpha=1;
+  }
+  function step(){
+    nodes.forEach(function(n){n.x+=n.vx;n.y+=n.vy;if(n.x<W*.4||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1});
+    draw();requestAnimationFrame(step);
+  }
+  size();
+  if(reduce){draw()}else{requestAnimationFrame(step)}
+  var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){size();if(reduce)draw()},150)});
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(reduce)draw()});
+})();
 </script>
 <style>
 .ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:3px solid var(--red);box-shadow:0 -12px 32px -20px rgba(17,17,17,.4);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
