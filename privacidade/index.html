@@ -68,12 +68,27 @@ strong{color:var(--ink);font-weight:600}
 code{font-family:var(--mono);font-size:14px;background:var(--surface);border:1px solid var(--line);padding:1px 5px}
 .doc a{text-decoration:none;border-bottom:1px solid var(--red);overflow-wrap:anywhere}
 .doc a:hover{color:var(--red)}
+.pref{margin:28px 0 0;padding:22px 24px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;scroll-margin-top:90px}
+.pref h2{margin:0 0 6px;font-size:21px}
+.pref .lbl{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.pref p{margin:0;max-width:44ch}
+.pref .st{color:var(--ink)}
+.pref .bt{display:flex;gap:10px}
+.pref button{min-height:44px;padding:10px 20px;font:500 12px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);background:none;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.pref button:hover{border-color:var(--red);color:var(--red)}
+.pref button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pref button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pref .msg{display:block;font-size:13px;color:var(--ink-3);min-height:1.3em;margin-top:4px}
+@media (max-width:560px){.pref .bt{width:100%}.pref button{flex:1}}
 .chg{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--red);padding:0;cursor:pointer}
 .chg:hover{color:var(--red)}
 footer{border-top:1px solid var(--line);padding-block:36px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-3)}
 footer a{color:var(--ink);font-family:var(--display);font-size:16px;text-decoration:none;border-bottom:1px solid var(--red)}
 footer a:hover{color:var(--red)}
+footer .priv{font-family:var(--body)!important;font-size:13px!important;color:var(--ink-3)!important;text-decoration:none;border-bottom:1px solid var(--line)!important;margin-left:14px;letter-spacing:.02em}
+footer .priv:hover{color:var(--red)!important;border-bottom-color:var(--red)!important}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -96,6 +111,16 @@ footer a:hover{color:var(--red)}
       <p class="updated">Última atualização: 14 de dezembro de 2026</p>
 
       <div class="summary"><p>Este site não tem cadastro nem login. A única coleta é feita pelo Google Analytics, que gera estatísticas agregadas de visitas. O Google Analytics só é ativado se você clicar em <strong>Aceitar</strong> na faixa de aviso. Os dados não são usados para publicidade nem vendidos.</p></div>
+
+      <section class="pref" id="preferencias" aria-labelledby="pref-t">
+        <div>
+          <span class="lbl">Preferência atual</span>
+          <h2 id="pref-t">Sua escolha sobre cookies</h2>
+          <p class="st" id="pref-st">Você ainda não fez uma escolha. Os cookies do Google Analytics não são gravados até você aceitar.</p>
+          <span class="msg" id="pref-msg" role="status"></span>
+        </div>
+        <div class="bt"><button type="button" id="pref-no" aria-pressed="false">Recusar</button><button type="button" id="pref-yes" aria-pressed="false">Aceitar</button></div>
+      </section>
 
       <h2>Quem é o responsável</h2>
       <p>O responsável pelo site e pelos dados tratados nele é <strong>Luis Felipe de Souza Rodrigues</strong>, pessoa física, em Campinas, SP. Para qualquer assunto sobre privacidade, escreva para <a href="mailto:luisfsrodrigues.lfsr@gmail.com">luisfsrodrigues.lfsr@gmail.com</a>.</p>
@@ -124,7 +149,7 @@ footer a:hover{color:var(--red)}
 
       <h2>Como recusar a coleta</h2>
       <ul>
-        <li>Clique em <strong>Recusar</strong> na faixa de aviso. Se já tiver aceitado, <button type="button" class="chg" onclick="window.lfrShowConsent&&lfrShowConsent()">altere sua escolha aqui</button>.</li>
+        <li>Clique em <strong>Recusar</strong> na faixa de aviso. Você pode mudar essa escolha a qualquer momento em <a href="#preferencias">Sua escolha sobre cookies</a>, no início desta página.</li>
         <li>Instale a <a href="https://tools.google.com/dlpage/gaoptout?hl=pt-BR" target="_blank" rel="noopener">extensão de desativação do Google Analytics</a>, oferecida pelo Google.</li>
         <li>Bloqueie ou apague os cookies nas configurações do seu navegador.</li>
         <li>Use a navegação anônima ou um bloqueador de rastreamento.</li>
@@ -140,7 +165,7 @@ footer a:hover{color:var(--red)}
   </div>
 </main>
 <footer>
-  <div class="wrap"><a href="../" title="Site acadêmico">Luis Felipe de Souza Rodrigues</a><span>Campinas, SP</span></div>
+  <div class="wrap"><span class="fl"><a href="../" title="Site acadêmico">Luis Felipe de Souza Rodrigues</a> <a class="priv" href="./" aria-current="page">Privacidade</a></span><span>Campinas, SP</span></div>
 </footer>
 <style>
 .ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:3px solid var(--red);box-shadow:0 -12px 32px -20px rgba(17,17,17,.4);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -171,6 +196,26 @@ footer a:hover{color:var(--red)}
   document.getElementById("ck-no").addEventListener("click",function(){save("recusado");window["ga-disable-G-30MEYDL3M3"]=true;["_ga","_ga_30MEYDL3M3"].forEach(function(n){[location.hostname,"."+location.hostname,""].forEach(function(d){document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"")})})});
   window.lfrShowConsent=function(){box.hidden=false;document.getElementById("ck-yes").focus()};
   if(!C.state)box.hidden=false;
+})();
+</script>
+<script>
+(function(){
+  var C=window.lfrConsent||{key:"lfr-cookies",state:null,load:function(){}};
+  var ST={"aceito": "Você aceitou os cookies do Google Analytics.", "recusado": "Você recusou os cookies do Google Analytics. Eles não são gravados.", "none": "Você ainda não fez uma escolha. Os cookies do Google Analytics não são gravados até você aceitar."},SAVED="Escolha salva.";
+  var st=document.getElementById("pref-st"),msg=document.getElementById("pref-msg"),yes=document.getElementById("pref-yes"),no=document.getElementById("pref-no");
+  function cur(){var v=null;try{v=localStorage.getItem(C.key)}catch(e){}return v||C.state}
+  function show(){var v=cur();st.textContent=ST[v||"none"]||ST.none;yes.setAttribute("aria-pressed",String(v==="aceito"));no.setAttribute("aria-pressed",String(v==="recusado"))}
+  function set(v){
+    try{localStorage.setItem(C.key,v)}catch(e){}C.state=v;
+    if(v==="aceito"){window["ga-disable-G-30MEYDL3M3"]=false;C.load()}
+    else{window["ga-disable-G-30MEYDL3M3"]=true;["_ga","_ga_30MEYDL3M3"].forEach(function(n){[location.hostname,"."+location.hostname,""].forEach(function(d){document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"")})})}
+    var ck=document.getElementById("ck");if(ck)ck.hidden=true;
+    show();msg.textContent=SAVED;setTimeout(function(){msg.textContent=""},2500);
+  }
+  yes.addEventListener("click",function(){set("aceito")});
+  no.addEventListener("click",function(){set("recusado")});
+  show();
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#ck button"))setTimeout(show,0)});
 })();
 </script>
 </body>
