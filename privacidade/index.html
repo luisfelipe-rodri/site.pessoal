@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aviso de Privacidade · Luis Felipe de Souza Rodrigues</title>
+<meta name="description" content="Como o site de Luis Felipe de Souza Rodrigues usa o Google Analytics e trata os dados dos visitantes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://luisfelipe-rodri.github.io/site.pessoal/privacidade/">
+<link rel="alternate" hreflang="pt-BR" href="https://luisfelipe-rodri.github.io/site.pessoal/privacidade/">
+<link rel="alternate" hreflang="en" href="https://luisfelipe-rodri.github.io/site.pessoal/en/privacy/">
+<!-- Google Analytics: só carrega depois que o visitante aceita os cookies -->
+<script>
+(function(){
+  var ID="G-30MEYDL3M3",KEY="lfr-cookies";
+  function load(){
+    if(window.__lfrGA)return;window.__lfrGA=1;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag("js",new Date());gtag("config",ID);
+    var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
+  }
+  var c=null;try{c=localStorage.getItem(KEY)}catch(e){}
+  if(c==="aceito")load();
+  window.lfrConsent={key:KEY,state:c,load:load};
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Mesma identidade do site: branco, preto e vermelho; Bodoni Moda nos títulos, IBM Plex no texto.
+   Página de documento: uma coluna de leitura, títulos que dizem o ponto de cada seção. */
+:root{--paper:#ffffff;--ink:#111111;--ink-2:#4a4446;--ink-3:#7d7578;--line:#e9e4e5;--red:#b3121f;--surface:#faf7f7;
+  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e0c0d;--ink:#f4f1f1;--ink-2:#bdb5b7;--ink-3:#8f8689;--line:#2a2527;--red:#e2343f;--surface:#161314;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e0c0d;--ink:#f4f1f1;--ink-2:#bdb5b7;--ink-3:#8f8689;--line:#2a2527;--red:#e2343f;--surface:#161314;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:520px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:20px}
+.mark i{width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
+.links{display:flex;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-block:4px}
+.links a:hover{color:var(--ink)}
+.links a.langsw{font-family:var(--mono);letter-spacing:.1em;border:1px solid var(--line);padding:3px 8px;color:var(--ink)}
+.links a.langsw:hover{border-color:var(--red);color:var(--red)}
+@media (max-width:560px){.links li.opt{display:none}}
+main{padding-block:clamp(48px,7vw,88px)}
+.doc{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--red)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.updated{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin:16px 0 0}
+.summary{margin:36px 0 8px;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--red)}
+.summary p{margin:0;font-size:17px}
+h2{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+p,li{color:var(--ink-2)}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:6px}
+strong{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:14px;background:var(--surface);border:1px solid var(--line);padding:1px 5px}
+.doc a{text-decoration:none;border-bottom:1px solid var(--red);overflow-wrap:anywhere}
+.doc a:hover{color:var(--red)}
+.chg{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--red);padding:0;cursor:pointer}
+.chg:hover{color:var(--red)}
+footer{border-top:1px solid var(--line);padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-3)}
+footer a{color:var(--ink);font-family:var(--display);font-size:16px;text-decoration:none;border-bottom:1px solid var(--red)}
+footer a:hover{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="mark" href="../"><i></i>L. F. Rodrigues</a>
+    <ul class="links">
+      <li class="opt"><a href="../">Site acadêmico</a></li>
+      <li class="opt"><a href="../servicos/">Serviços</a></li>
+      <li><a class="langsw" href="https://luisfelipe-rodri.github.io/site.pessoal/en/privacy/" hreflang="en" lang="en" title="English version">EN</a></li>
+    </ul>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <article class="doc">
+      <p class="eyebrow">Privacidade</p>
+      <h1>Aviso de Privacidade</h1>
+      <p class="updated">Última atualização: 14 de dezembro de 2026</p>
+
+      <div class="summary"><p>Este site não tem cadastro nem login. A única coleta é feita pelo Google Analytics, que gera estatísticas agregadas de visitas. O Google Analytics só é ativado se você clicar em <strong>Aceitar</strong> na faixa de aviso. Os dados não são usados para publicidade nem vendidos.</p></div>
+
+      <h2>Quem é o responsável</h2>
+      <p>O responsável pelo site e pelos dados tratados nele é <strong>Luis Felipe de Souza Rodrigues</strong>, pessoa física, em Campinas, SP. Para qualquer assunto sobre privacidade, escreva para <a href="mailto:luisfsrodrigues.lfsr@gmail.com">luisfsrodrigues.lfsr@gmail.com</a>.</p>
+
+      <h2>O Google Analytics mede as visitas de forma agregada</h2>
+      <p>O site usa o Google Analytics 4 para saber quantas pessoas o visitam e quais conteúdos interessam mais. Ele registra, entre outras informações:</p>
+      <ul>
+        <li>páginas visitadas e tempo de permanência;</li>
+        <li>origem do acesso, como uma busca no Google ou um link em outro site;</li>
+        <li>tipo de dispositivo, sistema operacional, navegador e idioma;</li>
+        <li>localização aproximada, no nível de país e cidade.</li>
+      </ul>
+      <p>Esses dados aparecem para mim apenas em relatórios estatísticos, sem identificar quem é cada visitante. O Google Analytics 4 não registra nem armazena o endereço IP dos visitantes. Não uso os recursos de publicidade do Google Analytics.</p>
+
+      <h2>Cookies usados</h2>
+      <p>O Google Analytics grava no seu navegador os cookies <code>_ga</code> e <code>_ga_30MEYDL3M3</code>. Eles servem para distinguir visitas novas de visitas repetidas e duram até 2 anos. Eles só são gravados depois que você clica em <strong>Aceitar</strong> na faixa de aviso. Sua escolha fica guardada no seu próprio navegador, sem ser enviada a mim nem ao Google. O site não usa nenhum outro cookie.</p>
+
+      <h2>Base legal</h2>
+      <p>O Google Analytics só funciona com o seu consentimento (art. 7º, I, da Lei nº 13.709/2018, a LGPD), dado pelo botão <strong>Aceitar</strong>. A finalidade é entender o uso do site para melhorar o conteúdo. Você pode retirar o consentimento a qualquer momento, como explicado abaixo.</p>
+
+      <h2>Com quem os dados são compartilhados</h2>
+      <p>Os dados de navegação são processados pelo Google, que fornece o Google Analytics, e podem ser armazenados em servidores fora do Brasil. O tratamento segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">Política de Privacidade do Google</a>. O site é hospedado no GitHub Pages, cujo provedor pode registrar o endereço IP de quem acessa por motivos de segurança, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaração de privacidade do GitHub</a>.</p>
+
+      <h2>Formulário de contato</h2>
+      <p>O formulário da página de serviços não envia nada para este site. Ele apenas abre o seu programa de e-mail ou o WhatsApp com a mensagem pronta, e você decide se envia. O que você me mandar por esses canais será usado só para responder ao seu contato e não será repassado a terceiros.</p>
+
+      <h2>Como recusar a coleta</h2>
+      <ul>
+        <li>Clique em <strong>Recusar</strong> na faixa de aviso. Se já tiver aceitado, <button type="button" class="chg" onclick="window.lfrShowConsent&&lfrShowConsent()">altere sua escolha aqui</button>.</li>
+        <li>Instale a <a href="https://tools.google.com/dlpage/gaoptout?hl=pt-BR" target="_blank" rel="noopener">extensão de desativação do Google Analytics</a>, oferecida pelo Google.</li>
+        <li>Bloqueie ou apague os cookies nas configurações do seu navegador.</li>
+        <li>Use a navegação anônima ou um bloqueador de rastreamento.</li>
+      </ul>
+      <p>O site funciona normalmente em todos esses casos.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD, você pode pedir confirmação e acesso aos seus dados, correção, eliminação, informações sobre compartilhamento e oposição ao tratamento. Como os relatórios do Google Analytics não identificam pessoas, na maioria dos casos não há dado seu que eu consiga localizar. Ainda assim, basta escrever para <a href="mailto:luisfsrodrigues.lfsr@gmail.com">luisfsrodrigues.lfsr@gmail.com</a> que eu respondo. Você também pode recorrer à <a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
+
+      <h2>Mudanças neste aviso</h2>
+      <p>Se o site passar a coletar outros dados, este aviso será atualizado e a data no topo será alterada.</p>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><a href="../" title="Site acadêmico">Luis Felipe de Souza Rodrigues</a><span>Campinas, SP</span></div>
+</footer>
+<style>
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:3px solid var(--red);box-shadow:0 -12px 32px -20px rgba(17,17,17,.4);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ck .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.ck p{margin:0;font:15px/1.5 var(--body);color:var(--ink-2);max-width:62ch}
+.ck b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.ck a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red)}
+.ck a:hover{color:var(--red)}
+.ck .bt{display:flex;gap:10px}
+.ck button{min-height:44px;padding:10px 20px;font:500 12px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);background:none;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.ck button:hover{border-color:var(--red);color:var(--red)}
+.ck button.yes{background:var(--red);border-color:var(--red);color:#fff}
+.ck button.yes:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ck button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width:560px){.ck .bt{width:100%}.ck button{flex:1}}
+</style>
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="in">
+    <p><b>Aviso de privacidade</b>Este site usa cookies do Google Analytics para contar visitas. <a href="./">Saiba mais</a></p>
+    <div class="bt"><button type="button" id="ck-no">Recusar</button><button type="button" class="yes" id="ck-yes">Aceitar</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var C=window.lfrConsent||{key:"lfr-cookies",state:null,load:function(){}},box=document.getElementById("ck");
+  function save(v){try{localStorage.setItem(C.key,v)}catch(e){}C.state=v;box.hidden=true}
+  document.getElementById("ck-yes").addEventListener("click",function(){save("aceito");C.load()});
+  document.getElementById("ck-no").addEventListener("click",function(){save("recusado");window["ga-disable-G-30MEYDL3M3"]=true;["_ga","_ga_30MEYDL3M3"].forEach(function(n){[location.hostname,"."+location.hostname,""].forEach(function(d){document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"")})})});
+  window.lfrShowConsent=function(){box.hidden=false;document.getElementById("ck-yes").focus()};
+  if(!C.state)box.hidden=false;
+})();
+</script>
+</body>
+</html>

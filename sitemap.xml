@@ -24,4 +24,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://luisfelipe-rodri.github.io/site.pessoal/en/services/"/>
     <lastmod>2026-12-06</lastmod>
   </url>
+  <url>
+    <loc>https://luisfelipe-rodri.github.io/site.pessoal/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://luisfelipe-rodri.github.io/site.pessoal/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luisfelipe-rodri.github.io/site.pessoal/en/privacy/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://luisfelipe-rodri.github.io/site.pessoal/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://luisfelipe-rodri.github.io/site.pessoal/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://luisfelipe-rodri.github.io/site.pessoal/en/privacy/"/>
+    <lastmod>2026-12-14</lastmod>
+  </url>
 </urlset>

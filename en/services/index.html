@@ -20,13 +20,20 @@
 <meta property="og:url" content="https://luisfelipe-rodri.github.io/site.pessoal/en/services/">
 <meta property="og:image" content="https://luisfelipe-rodri.github.io/site.pessoal/img/luis-felipe-og.jpg">
 <meta name="twitter:card" content="summary">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-30MEYDL3M3"></script>
+<!-- Google Analytics: só carrega depois que o visitante aceita os cookies -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-30MEYDL3M3');
+(function(){
+  var ID="G-30MEYDL3M3",KEY="lfr-cookies";
+  function load(){
+    if(window.__lfrGA)return;window.__lfrGA=1;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag("js",new Date());gtag("config",ID);
+    var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
+  }
+  var c=null;try{c=localStorage.getItem(KEY)}catch(e){}
+  if(c==="aceito")load();
+  window.lfrConsent={key:KEY,state:c,load:load};
+})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -479,13 +486,15 @@ textarea{min-height:140px;resize:vertical}
 </section>
 
 <style>
+footer .priv{font-family:var(--body)!important;font-size:inherit!important;color:var(--ink-3)!important;text-decoration:none;border-bottom:1px solid var(--line)!important}
+footer .priv:hover{color:var(--red)!important;border-bottom-color:var(--red)!important}
 footer{padding-block:36px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-3)}
 footer a{color:var(--ink);font-family:var(--display);font-size:16px;text-decoration:none;border-bottom:1px solid var(--red)}
 footer a:hover{color:var(--red)}
 </style>
 <footer>
-  <div class="wrap"><a href="../" title="Academic site">Luis Felipe de Souza Rodrigues</a><span>Campinas, Brazil</span></div>
+  <div class="wrap"><a href="../" title="Academic site">Luis Felipe de Souza Rodrigues</a><span>Campinas, Brazil · <a class="priv" href="../privacy/">Privacy</a></span></div>
 </footer>
 
 <script>
@@ -554,6 +563,37 @@ footer a:hover{color:var(--red)}
     try { navigator.clipboard.writeText(EMAIL).then(() => { cb.textContent = "Email copied"; setTimeout(() => { cb.textContent = "Copy email"; }, 2000); }, pick); } catch (err) { pick(); }
   });
 }
+</script>
+<style>
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:3px solid var(--red);box-shadow:0 -12px 32px -20px rgba(17,17,17,.4);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.ck .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.ck p{margin:0;font:15px/1.5 var(--body);color:var(--ink-2);max-width:62ch}
+.ck b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.ck a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red)}
+.ck a:hover{color:var(--red)}
+.ck .bt{display:flex;gap:10px}
+.ck button{min-height:44px;padding:10px 20px;font:500 12px var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);background:none;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.ck button:hover{border-color:var(--red);color:var(--red)}
+.ck button.yes{background:var(--red);border-color:var(--red);color:#fff}
+.ck button.yes:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ck button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width:560px){.ck .bt{width:100%}.ck button{flex:1}}
+</style>
+<div class="ck" id="ck" role="region" aria-label="Cookie notice" hidden>
+  <div class="in">
+    <p><b>Privacy notice</b>This site uses Google Analytics cookies to count visits. <a href="../privacy/">Learn more</a></p>
+    <div class="bt"><button type="button" id="ck-no">Decline</button><button type="button" class="yes" id="ck-yes">Accept</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var C=window.lfrConsent||{key:"lfr-cookies",state:null,load:function(){}},box=document.getElementById("ck");
+  function save(v){try{localStorage.setItem(C.key,v)}catch(e){}C.state=v;box.hidden=true}
+  document.getElementById("ck-yes").addEventListener("click",function(){save("aceito");C.load()});
+  document.getElementById("ck-no").addEventListener("click",function(){save("recusado");window["ga-disable-G-30MEYDL3M3"]=true;["_ga","_ga_30MEYDL3M3"].forEach(function(n){[location.hostname,"."+location.hostname,""].forEach(function(d){document.cookie=n+"=; Max-Age=0; path=/"+(d?"; domain="+d:"")})})});
+  window.lfrShowConsent=function(){box.hidden=false;document.getElementById("ck-yes").focus()};
+  if(!C.state)box.hidden=false;
+})();
 </script>
 </body>
 </html>
