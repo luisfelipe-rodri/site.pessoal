@@ -478,6 +478,9 @@ h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;ma
 .filters .n{opacity:.6;margin-left:4px}
 .pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .sw .track{border-top:0;transition:height .35s ease}
+.body>*,.sw,.sw .track{min-width:0;max-width:100%}
+.sw .swpage.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.sw .swpage.grid{grid-template-columns:minmax(0,1fr);gap:14px}.sw .tile{padding:20px;gap:8px}.sw .tile h3{font-size:21px}.sw .tile p{font-size:14.5px}}
 .sw .swpage{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding-top:4px;align-content:start}
 .track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .35s ease;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-top:1px solid var(--line);outline:none}
 .track::-webkit-scrollbar{display:none}
@@ -668,7 +671,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
             <button type="button" id="f-anais" data-f="anais" aria-pressed="false">Anais de congresso<span class="n"></span></button>
             <button type="button" id="f-medium" data-f="medium" aria-pressed="false">Blog<span class="n"></span></button>
           </div>
-          <div class="track" id="pubs" tabindex="0" role="region" aria-label="Publicações, três por vez"></div>
+          <div class="track" id="pubs" tabindex="0" role="region" aria-label="Publicações"></div>
           <div class="pnav">
             <button type="button" class="pbtn" id="p-prev" aria-label="Anteriores">←</button>
             <div class="dots" id="p-dots"></div>
@@ -685,7 +688,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
       <div class="head reveal"><span class="k">Software</span><h2>Pacotes, aplicações e <em>sites</em></h2></div>
       <div class="body reveal">
         <div class="sw">
-          <div class="track" id="sw-track" tabindex="0" role="region" aria-label="Software, quatro por vez">
+          <div class="track" id="sw-track" tabindex="0" role="region" aria-label="Software">
             <div class="grid swpage">
               <a class="tile" href="https://marcelojustus.github.io/painel.iGov-Jus/" target="_blank" rel="noopener">
             <div class="top"><code>Painel</code><span aria-hidden="true">↗</span></div>
@@ -796,7 +799,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
   ];
   var list=document.getElementById("pubs");
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var PER=3,cur=0,npages=1,shown=[];
+  var MQ=window.matchMedia("(max-width:620px)"),PER=MQ.matches?2:4,cur=0,npages=1,shown=[],lastF="all";
   var prev=document.getElementById("p-prev"),next=document.getElementById("p-next"),dots=document.getElementById("p-dots"),count=document.getElementById("p-count");
   function row(p){
       var lab=p.k==="anais"?"Anais":(p.k==="preprint"?"Preprint":"Blog");
@@ -804,6 +807,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
       return p.u?'<li><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+inner+'<span class="arr" aria-hidden="true">↗</span></a></li>':'<li><div class="nolink">'+inner+'</div></li>';
   }
   function render(f){
+    lastF=f;PER=MQ.matches?2:4;
     shown=pubs.filter(function(p){return f==="all"||p.k===f});
     npages=Math.max(1,Math.ceil(shown.length/PER));
     var html="";
@@ -842,6 +846,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
     });
   });
   render("all");
+  MQ.addEventListener("change",function(){render(lastF)});
 
   // Copiar e-mail
   var cb=document.getElementById("copy-mail");
@@ -914,11 +919,18 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
 <script>
 (function(){
   var tr=document.getElementById("sw-track"),pv=document.getElementById("sw-prev"),nx=document.getElementById("sw-next"),dots=document.getElementById("sw-dots"),cnt=document.getElementById("sw-count");
-  var pages=tr.children,n=pages.length,total=tr.querySelectorAll(".tile").length,cur=0,PER=4;
-  var d="";for(var k=0;k<n;k++){d+='<button type="button" aria-label="Página '+(k+1)+' de '+n+'" data-i="'+k+'"></button>';}
-  dots.innerHTML=d;pv.hidden=nx.hidden=dots.hidden=n<2;
-  dots.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.i)})});
-  function fit(){var pg=pages[cur];if(pg)tr.style.height=pg.offsetHeight+"px";}
+  var tiles=[].slice.call(tr.querySelectorAll(".tile")),total=tiles.length,MQ=window.matchMedia("(max-width:620px)"),PER=4,n=1,cur=0;
+  function build(){
+    PER=MQ.matches?2:4;n=Math.max(1,Math.ceil(total/PER));
+    tr.innerHTML="";
+    for(var k=0;k<n;k++){var pg=document.createElement("div");pg.className="grid swpage";tiles.slice(k*PER,k*PER+PER).forEach(function(t){pg.appendChild(t)});tr.appendChild(pg);}
+    var d="";for(var k2=0;k2<n;k2++){d+='<button type="button" aria-label="Página '+(k2+1)+' de '+n+'" data-i="'+k2+'"></button>';}
+    dots.innerHTML=d;pv.hidden=nx.hidden=dots.hidden=n<2;
+    dots.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.i)})});
+    tr.style.scrollBehavior="auto";tr.scrollLeft=0;tr.style.scrollBehavior="";
+    update(0);
+  }
+  function fit(){var pg=tr.children[cur];if(pg)tr.style.height=pg.offsetHeight+"px";}
   function update(i){cur=Math.max(0,Math.min(n-1,i));fit();pv.disabled=cur===0;nx.disabled=cur>=n-1;
     dots.querySelectorAll("button").forEach(function(b,k){b.setAttribute("aria-current",String(k===cur))});
     var a=cur*PER+1,z=Math.min(total,a+PER-1);cnt.textContent=(a===z?String(a):a+"–"+z)+" de "+total;}
@@ -927,7 +939,8 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
   tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
   var st;tr.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==cur)update(i)},80)});
   window.addEventListener("resize",function(){tr.style.scrollBehavior="auto";tr.scrollLeft=cur*tr.clientWidth;tr.style.scrollBehavior="";fit()});
-  update(0);
+  MQ.addEventListener("change",build);
+  build();
 })();
 </script>
 <style>
