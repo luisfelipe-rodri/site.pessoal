@@ -46,7 +46,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23111%27/%3E%3Crect x=%2710%27 y=%2710%27 width=%2712%27 height=%2712%27 fill=%27%23b3121f%27 transform=%27rotate(45 16 16)%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -356,7 +356,7 @@
   --red:#b3121f;
   --red-soft:#f8eaeb;
   --surface:#faf7f7;
-  --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --display:"Jost","Futura","Century Gothic",system-ui,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --max:1080px;
@@ -478,6 +478,11 @@ h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;ma
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .filters .n{opacity:.6;margin-left:4px}
 .pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tile .ph{display:block;margin:-26px -26px 4px;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface)}
+.tile .ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top left;transition:transform .5s ease}
+.tile:hover .ph img{transform:scale(1.05)}
+@media (max-width:620px){.sw .tile .ph{margin:-20px -20px 4px}}
+@media (prefers-reduced-motion:reduce){.tile:hover .ph img{transform:none}}
 .sw .track{border-top:0;transition:height .35s ease}
 .body>*,.sw,.sw .track{min-width:0;max-width:100%}
 .sw .swpage.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -561,6 +566,9 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
 .reveal{transition:opacity .7s ease,transform .7s ease}
 .reveal.pre{opacity:.001;transform:translateY(14px)}
 @media (prefers-reduced-motion:reduce){.reveal.pre{opacity:1;transform:none}}
+
+h1{font-weight:300}
+h2{font-weight:300}
 </style>
 </head>
 <body>
@@ -693,24 +701,28 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
           <div class="track" id="sw-track" tabindex="0" role="region" aria-label="Software">
             <div class="grid swpage">
               <a class="tile" href="https://marcelojustus.github.io/painel.iGov-Jus/" target="_blank" rel="noopener">
+            <span class="ph"><img src="../servicos/cases/igov.webp" alt="iGov-Jus Dashboard showing a scatter plot of Brazil's state courts" width="800" height="500" loading="lazy"></span>
             <div class="top"><code>Dashboard</code><span aria-hidden="true">↗</span></div>
             <h3>iGov-Jus Dashboard</h3>
             <p>Interactive visualization of productivity, transparency, ICT governance and efficiency for Brazil’s 27 state Courts of Justice.</p>
             <span class="lang">JavaScript</span>
           </a>
               <a class="tile" href="https://marcelojustus.github.io/livro-econometria/" target="_blank" rel="noopener">
+            <span class="ph"><img src="../servicos/cases/livro.webp" alt="Page from the digital textbook Princípios de Econometria" width="800" height="500" loading="lazy"></span>
             <div class="top"><code>Book</code><span aria-hidden="true">↗</span></div>
             <h3>Digital Econometrics Textbook</h3>
             <p>A study guide on statistics and econometrics for economics students (in Portuguese).</p>
             <span class="lang">Quarto · JavaScript</span>
           </a>
               <a class="tile" href="https://cran.r-project.org/web/packages/birddog/index.html" target="_blank" rel="noopener">
+            <span class="ph"><img src="../servicos/cases/birddog.webp" alt="birddog package logo" width="800" height="500" loading="lazy"></span>
             <div class="top"><code>CRAN</code><span aria-hidden="true">↗</span></div>
             <h3>birddog</h3>
-            <p>Detects emergence and technological trajectories in scientific literature and patent data.</p>
+            <p>Detects emergence and technological trajectories in scientific literature and patent data. Developed with Roney Fraga Souza.</p>
             <span class="lang">R package</span>
           </a>
               <a class="tile" href="https://cran.r-project.org/web/packages/getLattes/index.html" target="_blank" rel="noopener">
+            <span class="ph"><img src="../servicos/cases/getlattes.webp" alt="getLattes package logo" width="800" height="500" loading="lazy"></span>
             <div class="top"><code>CRAN</code><span aria-hidden="true">↗</span></div>
             <h3>getLattes</h3>
             <p>Imports and processes data from Brazil’s Lattes CV platform. It also has a <span style="text-decoration:underline">web interface</span> for non-programmers.</p>
@@ -719,12 +731,14 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
             </div>
             <div class="grid swpage">
               <a class="tile" href="https://roneyfraga.com/getLattesWeb/" target="_blank" rel="noopener">
+            <span class="ph"><img src="../servicos/cases/getlattes.webp" alt="getLattes logo, whose web interface is getLattes Web" width="800" height="500" loading="lazy"></span>
             <div class="top"><code>Web</code><span aria-hidden="true">↗</span></div>
             <h3>getLattes Web</h3>
             <p>Graphical interface for getLattes that extracts CVs without writing code.</p>
             <span class="lang">R · Web app</span>
           </a>
               <a class="tile" href="https://luisfeliperodrigues.shinyapps.io/crime/" target="_blank" rel="noopener">
+            <span class="ph"><img src="../servicos/cases/mapa-mt.webp" alt="Homicide hot spot map of Mato Grosso" width="800" height="500" loading="lazy"></span>
             <div class="top"><code>Shiny</code><span aria-hidden="true">↗</span></div>
             <h3>Mato Grosso Crime Map</h3>
             <p>Spatial autocorrelation of homicides, thefts and robberies in Mato Grosso, 2018–2021.</p>
@@ -801,7 +815,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
   ];
   var list=document.getElementById("pubs");
   function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var MQ=window.matchMedia("(max-width:620px)"),PER=MQ.matches?2:4,cur=0,npages=1,shown=[],lastF="all";
+  var MQ=window.matchMedia("(max-width:620px)"),PER=MQ.matches?2:3,cur=0,npages=1,shown=[],lastF="all";
   var prev=document.getElementById("p-prev"),next=document.getElementById("p-next"),dots=document.getElementById("p-dots"),count=document.getElementById("p-count");
   function row(p){
       var lab=p.k==="anais"?"Conference":(p.k==="preprint"?"Preprint":"Blog");
@@ -809,7 +823,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
       return p.u?'<li><a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+inner+'<span class="arr" aria-hidden="true">↗</span></a></li>':'<li><div class="nolink">'+inner+'</div></li>';
   }
   function render(f){
-    lastF=f;PER=MQ.matches?2:4;
+    lastF=f;PER=MQ.matches?2:3;
     shown=pubs.filter(function(p){return f==="all"||p.k===f});
     npages=Math.max(1,Math.ceil(shown.length/PER));
     var html="";
@@ -928,7 +942,7 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
   var tr=document.getElementById("sw-track"),pv=document.getElementById("sw-prev"),nx=document.getElementById("sw-next"),dots=document.getElementById("sw-dots"),cnt=document.getElementById("sw-count");
   var tiles=[].slice.call(tr.querySelectorAll(".tile")),total=tiles.length,MQ=window.matchMedia("(max-width:620px)"),PER=4,n=1,cur=0;
   function build(){
-    PER=MQ.matches?2:4;n=Math.max(1,Math.ceil(total/PER));
+    PER=MQ.matches?1:2;n=Math.max(1,Math.ceil(total/PER));
     tr.innerHTML="";
     for(var k=0;k<n;k++){var pg=document.createElement("div");pg.className="grid swpage";tiles.slice(k*PER,k*PER+PER).forEach(function(t){pg.appendChild(t)});tr.appendChild(pg);}
     var d="";for(var k2=0;k2<n;k2++){d+='<button type="button" aria-label="Page '+(k2+1)+' of '+n+'" data-i="'+k2+'"></button>';}
