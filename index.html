@@ -382,6 +382,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 /* Nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.nav .wrap{height:64px;padding-block:0}
+.mark{line-height:1.2}
+.links a{line-height:1.5}
+
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:20px;letter-spacing:.01em}
 .mark i{width:9px;height:9px;background:var(--red);display:inline-block;transform:rotate(45deg)}
 .links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
