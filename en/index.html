@@ -477,6 +477,8 @@ h3{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.25;ma
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .filters .n{opacity:.6;margin-left:4px}
 .pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sw .track{border-top:0;transition:height .35s ease}
+.sw .swpage{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding-top:4px;align-content:start}
 .track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;transition:height .35s ease;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-top:1px solid var(--line);outline:none}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{box-shadow:0 0 0 2px var(--red)}
@@ -680,45 +682,57 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
 
   <section id="software">
     <div class="wrap">
-      <div class="head reveal"><span class="k">Software</span><h2>Packages, apps and <em>teaching materials</em></h2></div>
+      <div class="head reveal"><span class="k">Software</span><h2>Packages, apps and <em>websites</em></h2></div>
       <div class="body reveal">
-        <div class="grid">
-          <a class="tile" href="https://cran.r-project.org/web/packages/birddog/index.html" target="_blank" rel="noopener">
-            <div class="top"><code>CRAN</code><span aria-hidden="true">↗</span></div>
-            <h3>birddog</h3>
-            <p>Detects emergence and technological trajectories in scientific literature and patent data.</p>
-            <span class="lang">R package</span>
-          </a>
-          <a class="tile" href="https://cran.r-project.org/web/packages/getLattes/index.html" target="_blank" rel="noopener">
-            <div class="top"><code>CRAN</code><span aria-hidden="true">↗</span></div>
-            <h3>getLattes</h3>
-            <p>Imports and processes data from Brazil’s Lattes CV platform. It also has a <span style="text-decoration:underline">web interface</span> for non-programmers.</p>
-            <span class="lang">R package</span>
-          </a>
-          <a class="tile" href="https://marcelojustus.github.io/painel.iGov-Jus/" target="_blank" rel="noopener">
+        <div class="sw">
+          <div class="track" id="sw-track" tabindex="0" role="region" aria-label="Software, four at a time">
+            <div class="grid swpage">
+              <a class="tile" href="https://marcelojustus.github.io/painel.iGov-Jus/" target="_blank" rel="noopener">
             <div class="top"><code>Dashboard</code><span aria-hidden="true">↗</span></div>
             <h3>iGov-Jus Dashboard</h3>
             <p>Interactive visualization of productivity, transparency, ICT governance and efficiency for Brazil’s 27 state Courts of Justice.</p>
             <span class="lang">JavaScript</span>
           </a>
-          <a class="tile" href="https://luisfeliperodrigues.shinyapps.io/crime/" target="_blank" rel="noopener">
-            <div class="top"><code>Shiny</code><span aria-hidden="true">↗</span></div>
-            <h3>Mato Grosso Crime Map</h3>
-            <p>Spatial autocorrelation of homicides, thefts and robberies in Mato Grosso, 2018–2021.</p>
-            <span class="lang">R · Shiny</span>
-          </a>
-          <a class="tile" href="https://marcelojustus.github.io/livro-econometria/" target="_blank" rel="noopener">
+              <a class="tile" href="https://marcelojustus.github.io/livro-econometria/" target="_blank" rel="noopener">
             <div class="top"><code>Book</code><span aria-hidden="true">↗</span></div>
             <h3>Digital Econometrics Textbook</h3>
             <p>A study guide on statistics and econometrics for economics students (in Portuguese).</p>
             <span class="lang">Quarto · JavaScript</span>
           </a>
-          <a class="tile" href="https://roneyfraga.com/getLattesWeb/" target="_blank" rel="noopener">
+              <a class="tile" href="https://cran.r-project.org/web/packages/birddog/index.html" target="_blank" rel="noopener">
+            <div class="top"><code>CRAN</code><span aria-hidden="true">↗</span></div>
+            <h3>birddog</h3>
+            <p>Detects emergence and technological trajectories in scientific literature and patent data.</p>
+            <span class="lang">R package</span>
+          </a>
+              <a class="tile" href="https://cran.r-project.org/web/packages/getLattes/index.html" target="_blank" rel="noopener">
+            <div class="top"><code>CRAN</code><span aria-hidden="true">↗</span></div>
+            <h3>getLattes</h3>
+            <p>Imports and processes data from Brazil’s Lattes CV platform. It also has a <span style="text-decoration:underline">web interface</span> for non-programmers.</p>
+            <span class="lang">R package</span>
+          </a>
+            </div>
+            <div class="grid swpage">
+              <a class="tile" href="https://roneyfraga.com/getLattesWeb/" target="_blank" rel="noopener">
             <div class="top"><code>Web</code><span aria-hidden="true">↗</span></div>
             <h3>getLattes Web</h3>
             <p>Graphical interface for getLattes that extracts CVs without writing code.</p>
             <span class="lang">R · Web app</span>
           </a>
+              <a class="tile" href="https://luisfeliperodrigues.shinyapps.io/crime/" target="_blank" rel="noopener">
+            <div class="top"><code>Shiny</code><span aria-hidden="true">↗</span></div>
+            <h3>Mato Grosso Crime Map</h3>
+            <p>Spatial autocorrelation of homicides, thefts and robberies in Mato Grosso, 2018–2021.</p>
+            <span class="lang">R · Shiny</span>
+          </a>
+            </div>
+          </div>
+          <div class="pnav">
+            <button type="button" class="pbtn" id="sw-prev" aria-label="Previous">←</button>
+            <div class="dots" id="sw-dots"></div>
+            <button type="button" class="pbtn" id="sw-next" aria-label="Next">→</button>
+            <span class="pcount" id="sw-count" aria-live="polite"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -895,6 +909,25 @@ footer .wrap span:first-child{font-family:var(--display);font-size:16px;color:va
   if(reduce){draw()}else{requestAnimationFrame(step)}
   var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){size();if(reduce)draw()},150)});
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(reduce)draw()});
+})();
+</script>
+<script>
+(function(){
+  var tr=document.getElementById("sw-track"),pv=document.getElementById("sw-prev"),nx=document.getElementById("sw-next"),dots=document.getElementById("sw-dots"),cnt=document.getElementById("sw-count");
+  var pages=tr.children,n=pages.length,total=tr.querySelectorAll(".tile").length,cur=0,PER=4;
+  var d="";for(var k=0;k<n;k++){d+='<button type="button" aria-label="Page '+(k+1)+' of '+n+'" data-i="'+k+'"></button>';}
+  dots.innerHTML=d;pv.hidden=nx.hidden=dots.hidden=n<2;
+  dots.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.i)})});
+  function fit(){var pg=pages[cur];if(pg)tr.style.height=pg.offsetHeight+"px";}
+  function update(i){cur=Math.max(0,Math.min(n-1,i));fit();pv.disabled=cur===0;nx.disabled=cur>=n-1;
+    dots.querySelectorAll("button").forEach(function(b,k){b.setAttribute("aria-current",String(k===cur))});
+    var a=cur*PER+1,z=Math.min(total,a+PER-1);cnt.textContent=(a===z?String(a):a+"–"+z)+" of "+total;}
+  function go(i){i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:i*tr.clientWidth});update(i);}
+  pv.addEventListener("click",function(){go(cur-1)});nx.addEventListener("click",function(){go(cur+1)});
+  tr.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
+  var st;tr.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==cur)update(i)},80)});
+  window.addEventListener("resize",function(){tr.style.scrollBehavior="auto";tr.scrollLeft=cur*tr.clientWidth;tr.style.scrollBehavior="";fit()});
+  update(0);
 })();
 </script>
 <style>
