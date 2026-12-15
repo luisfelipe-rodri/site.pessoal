@@ -284,6 +284,34 @@ h2{font-weight:300}
       <p>Cada projeto começa com uma conversa sobre o que você precisa. A partir dela, envio uma proposta com escopo, prazo e valor.</p>
     </div>
     <div class="offers" id="o-track">
+      <article class="offer" id="web">
+        <div class="top">
+          <h3>Sites e painéis para pesquisa</h3>
+          <p>Presença on-line e divulgação de resultados com a linguagem e os dados da pesquisa, do planejamento à publicação.</p>
+        </div>
+        <div class="for">
+          <h4>Para quem é</h4>
+          <ul>
+            <li>Pesquisadores, laboratórios e grupos de pesquisa</li>
+            <li>Projetos financiados que precisam divulgar resultados</li>
+            <li>Professores e programas de pós-graduação com material didático</li>
+          </ul>
+        </div>
+        <div>
+          <h4>O que inclui</h4>
+          <ul>
+            <li>Sites acadêmicos, com publicações, Lattes e ORCID</li>
+            <li>Painéis interativos de dados em Quarto, Shiny ou JavaScript</li>
+            <li>Livros e materiais didáticos digitais em Quarto</li>
+            <li>Versão em português e inglês</li>
+            <li>Publicação no GitHub Pages, otimização para o Google e Google Analytics</li>
+          </ul>
+        </div>
+        <div class="price">
+          <div><span>Investimento</span><b>Sob consulta</b></div>
+          <a class="btn solid" href="#contato" data-servico="Sites e painéis para pesquisa">Pedir proposta</a>
+        </div>
+      </article>
       <article class="offer" id="consultoria">
         <div class="top">
           <h3>Consultoria em dados e R</h3>
@@ -341,34 +369,6 @@ h2{font-weight:300}
           <a class="btn solid" href="#contato" data-servico="Mentoria para pesquisadores">Quero a mentoria</a>
         </div>
       </article>
-      <article class="offer" id="web">
-        <div class="top">
-          <h3>Sites e painéis para pesquisa</h3>
-          <p>Presença on-line e divulgação de resultados com a linguagem e os dados da pesquisa, do planejamento à publicação.</p>
-        </div>
-        <div class="for">
-          <h4>Para quem é</h4>
-          <ul>
-            <li>Pesquisadores, laboratórios e grupos de pesquisa</li>
-            <li>Projetos financiados que precisam divulgar resultados</li>
-            <li>Professores e programas de pós-graduação com material didático</li>
-          </ul>
-        </div>
-        <div>
-          <h4>O que inclui</h4>
-          <ul>
-            <li>Sites acadêmicos, com publicações, Lattes e ORCID</li>
-            <li>Painéis interativos de dados em Quarto, Shiny ou JavaScript</li>
-            <li>Livros e materiais didáticos digitais em Quarto</li>
-            <li>Versão em português e inglês</li>
-            <li>Publicação no GitHub Pages, otimização para o Google e Google Analytics</li>
-          </ul>
-        </div>
-        <div class="price">
-          <div><span>Investimento</span><b>Sob consulta</b></div>
-          <a class="btn solid" href="#contato" data-servico="Sites e painéis para pesquisa">Pedir proposta</a>
-        </div>
-      </article>
     </div>
     <div class="cnav" id="o-nav"><button type="button" class="pbtn" id="o-prev" aria-label="Anterior">←</button><div class="dots" id="o-dots"></div><button type="button" class="pbtn" id="o-next" aria-label="Próximo">→</button><span class="pcount" id="o-count" aria-live="polite"></span></div>
   </div>
@@ -424,6 +424,7 @@ h2{font-weight:300}
   .cases::-webkit-scrollbar{display:none}
   .case{flex:0 0 100%;scroll-snap-align:start;min-width:0}
   .cnav{display:flex}
+  .offer:hover,.offer:focus-within{transform:none;box-shadow:none}
   #o-track::-webkit-scrollbar,#quotes::-webkit-scrollbar{display:none}
   #quotes,#o-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .quotes::-webkit-scrollbar{display:none}
