@@ -109,6 +109,50 @@ h2{font-weight:300}
 .doc .toc a{display:flex;gap:14px;align-items:baseline;padding:11px 0;border:0;color:var(--ink)}
 .doc .toc a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--red)}
 .doc .toc a:hover{color:var(--red)}
+/* Índice lateral fixo com marcação da seção atual (telas largas) */
+.doc .pol-h{max-width:68ch}
+.pol-k{display:none}
+@media (min-width:960px){
+  .doc{max-width:none}
+  .pol{display:grid;grid-template-columns:230px minmax(0,68ch);gap:64px;align-items:start;margin-top:48px}
+  .pol-side{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto}
+  .pol-k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .pol-side .toc{margin:0;border-top:0;border-left:1px solid var(--line)}
+  .pol-side .toc li{border-bottom:0}
+  .doc .pol-side .toc a{padding:8px 0 8px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.4;color:var(--ink-3);gap:10px;transition:color .2s,border-color .2s}
+  .doc .pol-side .toc a::before{font-size:11px}
+  .doc .pol-side .toc a:hover{color:var(--ink)}
+  .doc .pol-side .toc a.on{color:var(--ink);border-left-color:var(--red)}
+  .pol-body>h2.part:first-child{margin-top:0;padding-top:0;border-top:0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Celular: índice suspenso (barra fixa com a seção atual + painel que sobe da base) */
+.pol-bar,.ps-head,.pol-back{display:none}
+@media (max-width:959px){
+  .pol-side{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:40;margin:28px -24px 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pol-side.open{z-index:95}
+  .pol-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 24px 13px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;position:relative;text-align:left}
+  .pb-n{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--red);white-space:nowrap}
+  .pol-bar em{font-family:var(--display);font-style:normal;font-weight:400;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pb-btn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:7px 10px;white-space:nowrap}
+  .pb-btn b{font-weight:400;display:inline-block;transition:transform .2s}
+  .pol-side.open .pb-btn b{transform:rotate(180deg)}
+  .pb-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform-origin:0 0;transform:scaleX(0)}
+  .pol-sheet{display:none}
+  .pol-side.open .pol-sheet{display:block;position:fixed;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-top:3px solid var(--red);padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));animation:psup .2s ease-out}
+  .ps-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--paper);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+  .ps-head strong{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:500}
+  .ps-close{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:7px 12px;cursor:pointer}
+  .pol-sheet .toc{margin:0;border-top:0}
+  .doc .pol-sheet .toc a{padding:13px 0}
+  .doc .pol-sheet .toc a.on{color:var(--red)}
+  .pol-back{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:90}
+  .pol-back.on{display:block}
+  html.ps-lock{overflow:hidden}
+  .pol-body>h2.part:first-child{margin-top:40px}
+}
+@media (max-width:520px){.pol-side{margin-left:-16px;margin-right:-16px}.pol-bar{padding-left:16px;padding-right:16px}}
+@keyframes psup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -125,13 +169,16 @@ h2{font-weight:300}
 <main>
   <div class="wrap">
     <article class="doc">
+      <header class="pol-h">
       <p class="eyebrow">Policies</p>
       <h1>Site policies</h1>
       <p class="updated">Last updated: 16 December 2026</p>
 
       <div class="summary"><p>This page brings together the rules of the site: how it may be used, what data is collected, how cookies work, who owns the content and how services are agreed. In short: there is no sign-up or login, the only data collection is Google Analytics, switched on only if you click <strong>Accept</strong>, and no data is sold or used for advertising.</p></div>
-      <nav aria-label="Contents"><ol class="toc"><li><a href="#terms">Terms of use</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#cookies">Cookie policy</a></li><li><a href="#content">Intellectual property</a></li><li><a href="#services">Services</a></li><li><a href="#links">External links</a></li><li><a href="#changes">Changes and governing law</a></li></ol></nav>
-
+      </header>
+      <div class="pol">
+      <aside class="pol-side" id="pol-side"><button type="button" class="pol-bar" id="pol-bar" aria-expanded="false" aria-controls="pol-sheet" aria-label="Open the page contents"><span class="pb-n" id="pol-num">§ 01</span><em id="pol-cur">Terms of use</em><span class="pb-btn">Contents <b aria-hidden="true">↑</b></span><i class="pb-prog" id="pol-prog" aria-hidden="true"></i></button><div class="pol-sheet" id="pol-sheet"><div class="ps-head"><strong>On this page</strong><button type="button" class="ps-close" id="pol-close">Close</button></div><nav aria-label="Contents"><p class="pol-k">Contents</p><ol class="toc"><li><a href="#terms">Terms of use</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#cookies">Cookie policy</a></li><li><a href="#content">Intellectual property</a></li><li><a href="#services">Services</a></li><li><a href="#links">External links</a></li><li><a href="#changes">Changes and governing law</a></li></ol></nav></div></aside>
+      <div class="pol-body">
       <h2 class="part" id="terms">Terms of use</h2>
       <p>This site presents the academic background, research and services of Luis Felipe de Souza Rodrigues. By using it, you agree to the policies on this page.</p>
       <p>The content is for information only. I try to keep it accurate and up to date, but it may contain errors or become outdated, and it does not replace an analysis made for your specific case.</p>
@@ -196,6 +243,8 @@ h2{font-weight:300}
 
       <h2 class="part" id="changes">Changes and governing law</h2>
       <p>These policies may change, for example if the site starts collecting other data or offering new services. If so, the date at the top of the page will be updated. These policies are governed by Brazilian law. Questions can be sent to <a href="mailto:luisfsrodrigues.lfsr@gmail.com">luisfsrodrigues.lfsr@gmail.com</a>.</p>
+      </div>
+      </div>
     </article>
   </div>
 </main>
@@ -251,6 +300,28 @@ h2{font-weight:300}
   no.addEventListener("click",function(){set("recusado")});
   show();
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#ck button"))setTimeout(show,0)});
+})();
+</script>
+<script>
+(function(){
+  var side=document.querySelector(".pol-side");if(!side)return;
+  var links=[].slice.call(side.querySelectorAll(".toc a")),hs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});
+  var num=document.getElementById("pol-num"),curEl=document.getElementById("pol-cur"),prog=document.getElementById("pol-prog"),bar=document.getElementById("pol-bar"),body=document.querySelector(".pol-body");
+  var back=document.createElement("div");back.className="pol-back";document.body.appendChild(back);
+  var tk=false,cur=-1;
+  function pick(){tk=false;var lim=150,i=0;for(var k=0;k<hs.length;k++){if(hs[k]&&hs[k].getBoundingClientRect().top-lim<=0)i=k;else break}
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)i=hs.length-1;
+    if(i!==cur){cur=i;links.forEach(function(a,k){a.classList.toggle("on",k===i);if(k===i)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+      num.textContent="§ "+String(i+1).padStart(2,"0");curEl.textContent=links[i].textContent}
+    var r=body.getBoundingClientRect(),p=Math.min(1,Math.max(0,(160-r.top)/Math.max(1,r.height-window.innerHeight*.6)));prog.style.transform="scaleX("+p+")"}
+  function sheet(on){side.classList.toggle("open",on);back.classList.toggle("on",on);document.documentElement.classList.toggle("ps-lock",on);bar.setAttribute("aria-expanded",String(on))}
+  bar.addEventListener("click",function(){sheet(!side.classList.contains("open"))});
+  document.getElementById("pol-close").addEventListener("click",function(){sheet(false)});
+  back.addEventListener("click",function(){sheet(false)});
+  addEventListener("keydown",function(e){if(e.key==="Escape")sheet(false)});
+  links.forEach(function(a,k){a.addEventListener("click",function(e){if(!side.classList.contains("open"))return;e.preventDefault();sheet(false);setTimeout(function(){hs[k].scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"))},40)})});
+  matchMedia("(min-width:960px)").addEventListener("change",function(e){if(e.matches)sheet(false)});
+  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(pick)}},{passive:true});addEventListener("resize",pick);pick();
 })();
 </script>
 </body>
