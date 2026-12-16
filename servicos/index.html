@@ -244,7 +244,7 @@ h2{font-weight:300}
 <div class="proof">
   <div class="wrap">
     <ul>
-      <li><b>NIPE/UNICAMP</b>Pesquisador associado, com bolsa FAPESP</li>
+      <li><b>15 sites em produção</b>Painéis, livros digitais e aplicações web</li>
       <li><b>2 pacotes no CRAN</b>birddog e getLattes, de código aberto</li>
       <li><b>10 trabalhos em congressos</b>No Brasil e no exterior</li>
     </ul>
@@ -504,7 +504,6 @@ textarea{min-height:140px;resize:vertical}
       <div class="mailbox">
         <small>E-mail</small>
         <a id="mail" href="mailto:luisfsrodrigues.lfsr@gmail.com">luisfsrodrigues.lfsr@gmail.com</a>
-        <div class="row"><button type="button" class="btn" id="copy-mail">Copiar e-mail</button></div>
         <small>WhatsApp</small>
         <a href="https://wa.me/5511939369946" target="_blank" rel="noopener">(11) 93936-9946</a>
       </div>
@@ -542,7 +541,7 @@ footer a{color:var(--ink);font-family:var(--display);font-size:16px;text-decorat
 footer a:hover{color:var(--red)}
 </style>
 <footer>
-  <div class="wrap"><span class="fl"><a href="../" title="Site acadêmico">Luis Felipe de Souza Rodrigues</a> <a class="priv" href="../privacidade/">Privacidade</a></span><span>Campinas, SP</span><small class="cr">© 2026 Luis Felipe de Souza Rodrigues · Atualizado em dezembro de 2026</small></div>
+  <div class="wrap"><span class="fl"><a href="../" title="Site acadêmico">Luis Felipe de Souza Rodrigues</a> <a class="priv" href="../privacidade/">Políticas</a></span><span>Piracicaba, SP</span><small class="cr">© 2026 Luis Felipe de Souza Rodrigues · Atualizado em dezembro de 2026</small></div>
 </footer>
 
 <script>
@@ -604,12 +603,6 @@ footer a:hover{color:var(--red)}
     }
   });
 
-  // Copiar e-mail
-  const cb = document.getElementById("copy-mail");
-  cb.addEventListener("click", () => {
-    const pick = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent = "Selecionado, use Ctrl+C"; };
-    try { navigator.clipboard.writeText(EMAIL).then(() => { cb.textContent = "E-mail copiado"; setTimeout(() => { cb.textContent = "Copiar e-mail"; }, 2000); }, pick); } catch (err) { pick(); }
-  });
 }
 </script>
 <script>
@@ -696,7 +689,7 @@ footer a:hover{color:var(--red)}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
   <div class="in">
-    <p><b>Aviso de privacidade</b>Este site usa cookies do Google Analytics para contar visitas. <a href="../privacidade/">Ler o aviso de privacidade</a></p>
+    <p><b>Aviso de privacidade</b>Usamos cookies para melhorar a experiência e, ao aceitar, você concorda com nossas políticas. <a href="../privacidade/">Políticas</a></p>
     <div class="bt"><button type="button" id="ck-no">Recusar</button><button type="button" class="yes" id="ck-yes">Aceitar</button></div>
   </div>
 </div>

@@ -248,7 +248,7 @@ h2{font-weight:300}
 <div class="proof">
   <div class="wrap">
     <ul>
-      <li><b>NIPE/UNICAMP</b>Associate researcher with a FAPESP fellowship</li>
+      <li><b>15 sites in production</b>Dashboards, digital books and web apps</li>
       <li><b>2 packages on CRAN</b>birddog and getLattes, open source</li>
       <li><b>10 conference papers</b>In Brazil and abroad</li>
     </ul>
@@ -508,7 +508,6 @@ textarea{min-height:140px;resize:vertical}
       <div class="mailbox">
         <small>Email</small>
         <a id="mail" href="mailto:luisfsrodrigues.lfsr@gmail.com">luisfsrodrigues.lfsr@gmail.com</a>
-        <div class="row"><button type="button" class="btn" id="copy-mail">Copy email</button></div>
         <small>WhatsApp</small>
         <a href="https://wa.me/5511939369946" target="_blank" rel="noopener">+55 11 93936-9946</a>
       </div>
@@ -546,7 +545,7 @@ footer a{color:var(--ink);font-family:var(--display);font-size:16px;text-decorat
 footer a:hover{color:var(--red)}
 </style>
 <footer>
-  <div class="wrap"><span class="fl"><a href="../" title="Academic site">Luis Felipe de Souza Rodrigues</a> <a class="priv" href="../privacy/">Privacy</a></span><span>Campinas, Brazil</span><small class="cr">© 2026 Luis Felipe de Souza Rodrigues · Updated December 2026</small></div>
+  <div class="wrap"><span class="fl"><a href="../" title="Academic site">Luis Felipe de Souza Rodrigues</a> <a class="priv" href="../privacy/">Policies</a></span><span>Piracicaba, Brazil</span><small class="cr">© 2026 Luis Felipe de Souza Rodrigues · Updated December 2026</small></div>
 </footer>
 
 <script>
@@ -608,12 +607,6 @@ footer a:hover{color:var(--red)}
     }
   });
 
-  // Copiar e-mail
-  const cb = document.getElementById("copy-mail");
-  cb.addEventListener("click", () => {
-    const pick = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent = "Selected, press Ctrl+C"; };
-    try { navigator.clipboard.writeText(EMAIL).then(() => { cb.textContent = "Email copied"; setTimeout(() => { cb.textContent = "Copy email"; }, 2000); }, pick); } catch (err) { pick(); }
-  });
 }
 </script>
 <script>
@@ -700,7 +693,7 @@ footer a:hover{color:var(--red)}
 </style>
 <div class="ck" id="ck" role="region" aria-label="Cookie notice" hidden>
   <div class="in">
-    <p><b>Privacy notice</b>This site uses Google Analytics cookies to count visits. <a href="../privacy/">Read the privacy notice</a></p>
+    <p><b>Privacy notice</b>We use cookies to improve your experience and, by accepting, you agree to our policies. <a href="../privacy/">Policies</a></p>
     <div class="bt"><button type="button" id="ck-no">Decline</button><button type="button" class="yes" id="ck-yes">Accept</button></div>
   </div>
 </div>
